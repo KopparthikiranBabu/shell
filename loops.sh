@@ -37,37 +37,7 @@
 # it should check root access, install given packages, verify whether package is already installed or not,
 # stores logs
 
-USERID=$(id -u)
 
-if [ $USERID -ne 0 ]; then
- echo "Run with sudo access"
- exit 1
-fi
-
-mkdir -p /var/log/loops
-LOG_FILE=/var/log/loops/$0
-
-
-read -r -p "Enter you package names to install" -a PACKAGES
-for i in "${PACKAGES[@]}"
-do
-if [ $i -eq 0 ]; then
- echo "you didn't enter any pakcage name"
- exit -0
-fi
-done
-
-for i in "${PACKAGES[@]}"
- do
-  dnf list installed $i &>> $LOGFILE
-  if [ $? -ne 0 ]; then
-   echo "$i is installing now"
-   dnf install $i -y &>> $LOGFILE
-   echo "$i installation completed successfully"
-  else
-   echo "$i is already available, skipping now"
-  fi
- done
 
 
   

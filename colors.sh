@@ -8,3 +8,5 @@ D="\e[0m"
 
 
 echo -e "$R Hello world $G I am learning Shell $Y i am almost completed $D Have a great day"
+
+# -e is used to enable the colours
